@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets so Tailwind opacity modifiers work) ---------- */
+:root {
+  --bg: 244 247 255;
+  --bg-2: 233 239 252;
+  --card: 255 255 255;
+  --line: 208 218 238;
+  --fg: 10 18 40;
+  --muted: 80 94 122;
+  --brand: 8 123 255;
+  --cyan: 6 182 212;
+  --violet: 121 43 255;
+  --ok: 5 150 105;
+  --glow: .10;
+  --header-h: 4.5rem;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --radius: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(10 18 40 / .06), 0 12px 32px -16px rgb(10 18 40 / .18);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: 4 9 30;
+  --bg-2: 7 16 48;
+  --card: 11 24 62;
+  --line: 33 62 128;
+  --fg: 244 247 255;
+  --muted: 168 181 203;
+  --brand: 8 123 255;
+  --cyan: 18 216 245;
+  --violet: 140 80 255;
+  --ok: 32 214 160;
+  --glow: .26;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / .05) inset, 0 20px 44px -24px rgb(0 0 0 / .85);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* Aurora: fixed blue/violet glows behind every page (the reference look). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(62rem 38rem at 88% -8%, rgb(var(--brand) / var(--glow)), transparent 62%),
+    radial-gradient(46rem 34rem at -8% 38%, rgb(var(--violet) / calc(var(--glow) * .8)), transparent 62%),
+    radial-gradient(40rem 28rem at 105% 82%, rgb(var(--cyan) / calc(var(--glow) * .45)), transparent 62%);
+}
+html.theme-fade, html.theme-fade * { transition: background-color .3s ease, border-color .3s ease, color .3s ease !important; }
+
+:focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgb(var(--brand) / .35); }
+
+@layer components {
+  .surface { @apply rounded-[var(--radius)] border border-line/70 bg-card/70 shadow-card backdrop-blur; }
+  .glass-tile { @apply rounded-2xl border border-line/70 bg-gradient-to-b from-card/80 to-card/40 shadow-card backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand/70 hover:shadow-glow; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-sm font-semibold text-cyan before:h-px before:w-6 before:bg-cyan/70 after:h-px after:w-6 after:bg-cyan/70; }
+  .gradient-text { @apply bg-brand-gradient bg-clip-text text-transparent; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-[.97]; }
+  .btn-primary { @apply btn bg-brand-gradient text-white shadow-[0_8px_30px_-8px_rgb(var(--brand)/.7)] hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-card/60 text-fg hover:border-brand hover:bg-brand/10; }
+  .page-wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+}
+
+/* Custom T cursor (first letter of the TW logo) only where a fine pointer exists */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  html.has-t-cursor, html.has-t-cursor a, html.has-t-cursor button, html.has-t-cursor [role='button'], html.has-t-cursor label { cursor: none; }
+  html.has-t-cursor input, html.has-t-cursor textarea { cursor: text; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* T cursor states */
+.t-cursor-body { transition: transform .18s ease, filter .18s ease; transform: scale(.7); filter: drop-shadow(0 0 6px rgb(8 123 255 / .55)); }
+.t-cursor-body[data-state='link'] { transform: scale(1.1); filter: drop-shadow(0 0 12px rgb(18 216 245 / .8)); }
+.t-cursor-body[data-state='card'] { transform: scale(.85); filter: drop-shadow(0 0 14px rgb(121 43 255 / .8)); }
+.t-cursor-body[data-state='text'] { transform: scale(.35); opacity: .6; }
+.t-cursor-body[data-pressed='true'] { transform: scale(.55); }
