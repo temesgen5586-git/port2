@@ -14,8 +14,8 @@ const facts = [
 
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="page-wrap scroll-mt-24 py-12 sm:py-16">
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,22rem)_1fr_minmax(0,22rem)] lg:gap-10">
+    <section id="about" aria-labelledby="about-title" className="page-wrap scroll-mt-24 py-8 sm:py-10">
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,19rem)_1fr_minmax(0,19rem)] lg:gap-8">
         <div className="relative mx-auto w-full max-w-sm">
           <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-brand-gradient opacity-35 blur-2xl" />
           <Image src={profileImage} alt={`Portrait of ${profile.name}, at work`} sizes="(min-width:1024px) 352px, 80vw" className="relative aspect-[4/4.4] w-full rounded-[1.75rem] border border-brand/40 object-cover object-[50%_18%]" />
@@ -25,25 +25,25 @@ export function AboutSection() {
 
         <div>
           <p className="eyebrow">About Me</p>
-          <h2 id="about-title" className="mt-3 text-3xl font-bold leading-tight tracking-tight text-fg sm:text-4xl">Software engineer, builder, lifelong learner.</h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{profile.bio[0]}</p>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">{profile.bio[1]}</p>
-          <ButtonLink href="/about" className="mt-6">Learn More <Icon name="arrow" size={16} /></ButtonLink>
+          <h2 id="about-title" className="mt-2 text-2xl font-bold leading-tight tracking-tight text-fg sm:text-3xl">Software engineer, builder, lifelong learner.</h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{profile.bio[0]}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{profile.bio[1]}</p>
+          <ButtonLink href="/about" className="mt-4">Learn More <Icon name="arrow" size={16} /></ButtonLink>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <ul className="grid gap-3">
+          <ul className="grid gap-2">
             {facts.map(({ icon: IconCmp, label, value, tone }) => (
-              <li key={label} className="glass-tile flex items-center gap-4 p-4">
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}><IconCmp size={22} aria-hidden="true" /></span>
+              <li key={label} className="glass-tile flex items-center gap-3 p-3">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tone}`}><IconCmp size={19} aria-hidden="true" /></span>
                 <div className="min-w-0"><p className="text-xs text-muted">{label}</p><p className="truncate text-sm font-semibold text-fg">{value}</p></div>
               </li>
             ))}
           </ul>
-          <figure className="relative overflow-hidden rounded-2xl border border-brand/40 bg-gradient-to-br from-brand/25 via-card/70 to-violet/25 p-5 shadow-card">
-            <Quote size={26} className="text-cyan" aria-hidden="true" />
-            <blockquote className="mt-2 text-lg font-semibold leading-snug text-fg">{profile.tagline}</blockquote>
-            <figcaption className="mt-3 font-serif text-sm italic text-muted">{profile.name}</figcaption>
+          <figure className="relative overflow-hidden rounded-2xl border border-brand/40 bg-gradient-to-br from-brand/25 via-card/70 to-violet/25 p-4 shadow-card">
+            <Quote size={22} className="text-cyan" aria-hidden="true" />
+            <blockquote className="mt-1 text-base font-semibold leading-snug text-fg">{profile.tagline}</blockquote>
+            <figcaption className="mt-2 font-serif text-sm italic text-muted">{profile.name}</figcaption>
           </figure>
         </div>
       </div>

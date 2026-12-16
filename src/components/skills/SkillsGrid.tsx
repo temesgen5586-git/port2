@@ -28,8 +28,8 @@ export function SkillsGrid() {
   const visible = category === 'All' ? skills : skills.filter((s) => s.category === category);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-4">
+    <div className="space-y-4">
+      <div className="space-y-3">
         <SkillTabs label="Skill category" options={CATEGORY_OPTIONS} value={category} onChange={setCategory} counts={counts} />
         <SkillTabs label="Layout" options={VIEW_OPTIONS} value={VIEW_LABELS[view]} onChange={(label) => setView(keyFor(label))} />
       </div>
@@ -38,11 +38,11 @@ export function SkillsGrid() {
       <AnimatePresence mode="wait">
         <motion.div key={`${category}-${view}`} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
           {view === 'overview' ? (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {(category === 'All' ? skillCategories : [category as (typeof skillCategories)[number]]).map((cat) => (
-                <section key={cat} aria-label={cat} className="surface p-5">
-                  <h3 className="mb-3 flex items-center justify-between text-lg font-bold text-fg">{cat}<span className="text-xs font-medium text-muted">{counts[cat]} technologies</span></h3>
-                  <ul className="space-y-2">
+                <section key={cat} aria-label={cat} className="surface p-4">
+                  <h3 className="mb-2 flex items-center justify-between text-base font-bold text-fg">{cat}<span className="text-xs font-medium text-muted">{counts[cat]} technologies</span></h3>
+                  <ul className="space-y-1.5">
                     {skills.filter((s) => s.category === cat).map((s) => (
                       <li key={s.name} className="flex items-center gap-3 text-sm text-fg"><TechIcon icon={s.icon} name={s.name} size={20} className="!rounded-lg !p-1.5" />{s.name}</li>
                     ))}

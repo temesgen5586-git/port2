@@ -45,15 +45,15 @@ export function ContactForm() {
   );
 
   return (
-    <form id="contact-form" onSubmit={onSubmit} noValidate className="surface space-y-4 p-5 sm:p-7" aria-label="Contact form">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form id="contact-form" onSubmit={onSubmit} noValidate className="surface space-y-3 p-4 sm:p-5" aria-label="Contact form">
+      <div className="grid gap-3 sm:grid-cols-2">
         {field({ name: 'name', label: 'Name', placeholder: 'Your name', autoComplete: 'name' })}
         {field({ name: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com', autoComplete: 'email' })}
       </div>
       {field({ name: 'subject', label: 'Subject', placeholder: 'What is this about?' })}
       <div>
         <label htmlFor="cf-message" className="mb-1.5 block text-sm font-medium text-fg">Message</label>
-        <textarea id="cf-message" rows={6} maxLength={CONTACT_LIMITS.messageMax + 200} placeholder="Tell me about your project or idea…" aria-invalid={errors.message ? 'true' : 'false'} aria-describedby={errors.message ? 'cf-message-error' : undefined} className={cn(fieldClass, 'resize-y')} {...register('message')} />
+        <textarea id="cf-message" rows={4} maxLength={CONTACT_LIMITS.messageMax + 200} placeholder="Tell me about your project or idea…" aria-invalid={errors.message ? 'true' : 'false'} aria-describedby={errors.message ? 'cf-message-error' : undefined} className={cn(fieldClass, 'resize-y')} {...register('message')} />
         {errors.message && <p id="cf-message-error" role="alert" className="mt-1.5 text-xs text-red-500">{errors.message.message}</p>}
       </div>
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}

@@ -20,23 +20,23 @@ export function HeroSection() {
         <path d="M0 150C220 70 420 210 700 140S1160 40 1440 120" fill="none" stroke="url(#hero-wave)" strokeWidth="2.5" />
       </svg>
 
-      <div className="page-wrap relative grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+      <div className="page-wrap relative grid items-center gap-7 py-8 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:py-12">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-ok/40 bg-ok/10 px-3 py-1 text-xs font-medium text-ok">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ok shadow-[0_0_8px_rgb(var(--ok))]" />
             {profile.availability}
           </p>
-          <h1 id="hero-title" className="mt-5 text-5xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-6xl xl:text-7xl">
+          <h1 id="hero-title" className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-fg sm:text-5xl xl:text-6xl">
             Hi, I&apos;m <span className="block">{profile.firstName} <span className="text-brand">Worku</span></span>
           </h1>
-          <p className="mt-5 text-xl font-semibold text-fg sm:text-2xl">{profile.title}</p>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">{profile.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <p className="mt-4 text-lg font-semibold text-fg sm:text-xl">{profile.title}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{profile.intro}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
             <ButtonLink href="/projects">View My Projects <Icon name="arrow" size={16} /></ButtonLink>
             <ButtonLink href="/contact" variant="ghost"><Icon name="mail" size={16} /> Contact Me</ButtonLink>
             <ButtonLink href={profile.resumeUrl} download variant="ghost">Download CV <Icon name="download" size={16} /></ButtonLink>
           </div>
-          <SocialLinks className="mt-7" />
+          <SocialLinks className="mt-5" />
         </div>
         <HeroVisual />
       </div>

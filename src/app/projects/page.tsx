@@ -8,7 +8,7 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader eyebrow="Selected work" title={<>Projects I&apos;ve <span className="gradient-text">built</span></>} description="Full-stack applications with React, Node.js and Express. Filter by category and open any project for details." />
-      <div className="page-wrap py-10"><ProjectGallery /></div>
+      <div className="page-wrap py-6 sm:py-8"><ProjectGallery /></div>
     </>
   );
 }
