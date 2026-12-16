@@ -20,7 +20,7 @@ export function HeroSection() {
         <path d="M0 150C220 70 420 210 700 140S1160 40 1440 120" fill="none" stroke="url(#hero-wave)" strokeWidth="2.5" />
       </svg>
 
-      <div className="page-wrap relative grid items-center gap-7 py-8 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:py-12">
+      <div className="page-wrap relative grid items-center gap-6 py-7 sm:py-9 lg:grid-cols-[1.1fr_1fr] lg:py-10">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-ok/40 bg-ok/10 px-3 py-1 text-xs font-medium text-ok">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ok shadow-[0_0_8px_rgb(var(--ok))]" />

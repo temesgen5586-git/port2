@@ -39,13 +39,13 @@ test.describe('desktop navigation', () => {
   test('top navigation links navigate, mark the active page, and back/forward work', async ({ page }) => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const [label, url] of [['About', '/about'], ['Skills', '/skills'], ['Projects', '/projects'], ['Experience', '/experience'], ['Education', '/education'], ['Contact', '/contact'], ['Home', '/']] as const) {
+    for (const [label, url] of [['About', '/about'], ['Contact', '/contact'], ['Experience', '/experience'], ['Projects', '/projects'], ['Skills', '/skills'], ['Home', '/']] as const) {
       await nav.getByRole('link', { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`${url === '/' ? '/$' : url + '$'}`));
       await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
     }
     await page.goBack();
-    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page).toHaveURL(/\/skills$/);
     await page.goForward();
     await expect(page).toHaveURL(/\/$/);
   });
@@ -173,19 +173,14 @@ test.describe('contact form', () => {
 
 test.describe('mobile', () => {
   test.use({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true });
-  test('drawer opens, traps focus, navigates and closes with Escape', async ({ page }) => {
+  test('primary navigation remains visible without a drawer on mobile', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden();
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Site navigation' });
-    await expect(dialog).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Close navigation menu' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    await dialog.getByRole('link', { name: 'Skills' }).click();
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(nav).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open navigation menu' })).toHaveCount(0);
+    await nav.getByRole('link', { name: 'Skills' }).click();
     await expect(page).toHaveURL(/\/skills$/);
-    await expect(dialog).toBeHidden();
+    await expect(nav.getByRole('link', { name: 'Skills' })).toHaveAttribute('aria-current', 'page');
   });
   test('header logo and footer logo are painted on mobile (unique gradient ids)', async ({ page }) => {
     await page.goto('/');

@@ -34,7 +34,7 @@ export function ProjectDetails({ project }: { project: Project }) {
     <div className="page-wrap space-y-4 py-6 sm:py-8">
       <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-cyan">← All projects</Link>
       <header className="surface overflow-hidden">
-        <Image src={project.image} alt={project.imageAlt} priority sizes="(min-width:1280px) 960px, 100vw" className="max-h-[22rem] w-full object-cover object-top" />
+        <Image src={project.image} alt={project.imageAlt} priority sizes="(min-width:1280px) 960px, 100vw" className="max-h-[18rem] w-full object-contain object-top" />
         <div className="space-y-3 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{project.category} · {project.tagline}</p>
           <h1 className="text-2xl font-bold tracking-tight text-fg sm:text-4xl">{project.title}</h1>
@@ -59,7 +59,7 @@ export function ProjectDetails({ project }: { project: Project }) {
       </div>
 
       <Block title="Screenshot">
-        <Image src={project.image} alt={`${project.imageAlt} (full screenshot)`} sizes="(min-width:1280px) 900px, 100vw" className="w-full rounded-xl border border-line" />
+        <Image src={project.image} alt={`${project.imageAlt} (full screenshot)`} sizes="(min-width:1280px) 900px, 100vw" className="max-h-[24rem] w-full rounded-xl border border-line object-contain" />
       </Block>
 
       <Block title="Planned improvements">

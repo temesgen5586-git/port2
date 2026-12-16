@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import profileImage from '@/assets/images/profile.jpg';
+import aboutImage from '@/assets/images/about-profile.webp';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -16,8 +16,8 @@ export default function AboutPage() {
       <div className="page-wrap grid gap-7 py-6 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-10">
         <aside className="lg:sticky lg:top-20 lg:self-start">
           <div className="relative mx-auto max-w-[18rem]">
-            <div aria-hidden="true" className="absolute -inset-3 rounded-[2.2rem] bg-brand-gradient opacity-35 blur-2xl" />
-            <Image src={profileImage} alt={`Portrait of ${profile.name}`} priority sizes="(min-width:1024px) 320px, 80vw" className="relative aspect-[4/5] w-full rounded-[2rem] border border-line object-cover object-top" />
+            <div aria-hidden="true" className="absolute -inset-2 rounded-2xl bg-brand-gradient opacity-30 blur-xl" />
+            <Image src={aboutImage} alt={`${profile.name} portfolio profile and skills overview`} priority sizes="(min-width:1024px) 288px, 80vw" className="relative h-auto w-full rounded-2xl border border-line" />
           </div>
           <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Personal traits">
             {profile.traits.map((t) => <li key={t} className="rounded-full border border-line bg-card/60 px-3 py-1 text-xs font-medium text-fg">{t}</li>)}

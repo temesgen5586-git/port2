@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 export function ProjectCard({ project, priority }: { project: Project; priority?: boolean }) {
   return (
     <article data-cursor="card" className="surface group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-glow">
-      <Link href={`/projects/${project.slug}`} className="relative block aspect-[16/10] overflow-hidden" aria-label={`View details of ${project.title}`}>
+      <Link href={`/projects/${project.slug}`} className="relative block h-36 overflow-hidden sm:h-40" aria-label={`View details of ${project.title}`}>
         <Image src={project.image} alt={project.imageAlt} priority={priority} sizes="(min-width:1280px) 420px, (min-width:640px) 45vw, 92vw" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
         <span className="absolute left-3 top-3 rounded-full border border-line bg-bg/80 px-3 py-1 text-xs font-medium text-fg backdrop-blur">{project.category}</span>
       </Link>

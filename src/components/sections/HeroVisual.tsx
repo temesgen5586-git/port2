@@ -12,12 +12,12 @@ export function HeroVisual() {
   const float = (d: number, dy = 10) => (reduce ? {} : { animate: { y: [0, -dy, 0] }, transition: { duration: d, repeat: Infinity, ease: 'easeInOut' as const } });
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[26rem] sm:max-w-md lg:max-w-none">
+    <div className="relative mx-auto aspect-square w-full max-w-[19rem] sm:max-w-[21rem] lg:max-w-[23rem]">
       <div aria-hidden="true" className="absolute inset-[6%] rounded-full bg-brand/30 blur-3xl" />
       <div aria-hidden="true" className="absolute inset-[4%] rounded-full border-[10px] border-transparent bg-brand-gradient [mask:linear-gradient(#000_0_0)_padding-box,linear-gradient(#000_0_0)] [mask-composite:exclude] shadow-[0_0_60px_rgb(var(--brand)/.55)]" />
       <div aria-hidden="true" className="absolute inset-[9%] rounded-full bg-gradient-to-b from-brand/40 via-bg2 to-bg2" />
       <div className="absolute inset-[9%] overflow-hidden rounded-full">
-        <Image src={profileImage} alt={`Portrait of ${profile.name}`} priority sizes="(min-width:1024px) 440px, 80vw" className="h-full w-full object-cover object-[50%_12%]" />
+        <Image src={profileImage} alt={`Portrait of ${profile.name}`} priority sizes="(min-width:1024px) 368px, (min-width:640px) 336px, 80vw" className="h-full w-full object-cover object-[50%_12%]" />
       </div>
 
       <motion.p {...float(7, 8)} aria-hidden="true" className="absolute -left-2 top-[4%] hidden max-w-[11rem] -rotate-6 font-serif text-lg italic leading-snug text-fg/90 sm:block lg:-left-10">
