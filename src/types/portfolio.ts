@@ -18,6 +18,11 @@ export interface Project {
   description: string;
   category: 'Web App' | 'Management System';
   problem: string;
+  builtWith: string;
+  frameworks: readonly string[];
+  languages: readonly string[];
+  tools: readonly string[];
+  result: string;
   objectives: readonly string[];
   features: readonly string[];
   /** Shown as "Planned" so it is never mistaken for shipped work. */
@@ -28,6 +33,7 @@ export interface Project {
   image: StaticImageData;
   imageAlt: string;
   githubUrl: string;
+  demoUrl: string | null;
   /** Add a URL when the project is deployed; the button appears automatically. */
   liveUrl: string | null;
 }

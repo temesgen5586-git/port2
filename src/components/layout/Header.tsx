@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { isActive } from '@/lib/nav';
 import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { SiteSearch } from './SiteSearch';
 
 /** Keep the primary routes directly accessible at every viewport size. */
 export function Header() {
@@ -27,7 +28,6 @@ export function Header() {
         <nav aria-label="Primary" className="order-3 w-full lg:order-2 lg:w-auto lg:flex-1">
           <ul className="flex flex-wrap items-center justify-center gap-1">
             {navigation.map((item) => {
-              if (item.href === '/education') return null;
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
@@ -47,7 +47,8 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="order-2 flex shrink-0 items-center">
+        <div className="order-2 flex shrink-0 items-center gap-2">
+          <SiteSearch />
           <ThemeToggle />
         </div>
       </div>

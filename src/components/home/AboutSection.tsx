@@ -1,6 +1,4 @@
-import { CircleCheck, Code2, GraduationCap, MapPin, Quote } from 'lucide-react';
-import Image from 'next/image';
-import profileImage from '@/assets/images/profile.jpg';
+import { CircleCheck, GraduationCap, MapPin, Quote } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { education } from '@/data/education';
@@ -15,15 +13,8 @@ const facts = [
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="page-wrap scroll-mt-24 py-8 sm:py-10">
-      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,19rem)_1fr_minmax(0,19rem)] lg:gap-8">
-        <div className="relative mx-auto w-full max-w-sm">
-          <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-brand-gradient opacity-35 blur-2xl" />
-          <Image src={profileImage} alt={`Portrait of ${profile.name}, at work`} sizes="(min-width:1024px) 352px, 80vw" className="relative aspect-[4/4.4] w-full rounded-[1.75rem] border border-brand/40 object-cover object-[50%_18%]" />
-          <span aria-hidden="true" className="absolute -left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-2xl border border-brand/50 bg-bg2 text-brand shadow-glow"><Code2 size={22} /></span>
-          <span className="absolute -bottom-4 right-4 rounded-2xl border border-line bg-bg2/95 px-4 py-2 text-sm font-semibold text-fg backdrop-blur">Full-Stack Developer</span>
-        </div>
-
-        <div>
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:gap-8">
+        <div className="max-w-2xl">
           <p className="eyebrow">About Me</p>
           <h2 id="about-title" className="mt-2 text-2xl font-bold leading-tight tracking-tight text-fg sm:text-3xl">Software engineer, builder, lifelong learner.</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{profile.bio[0]}</p>

@@ -24,17 +24,8 @@ export function CustomCursor() {
     const body = bodyRef.current;
     if (reduce || !query.matches || !wrap || !body) return;
 
-    const target = { x: -100, y: -100 };
-    const current = { x: -100, y: -100 };
     let frame = 0;
     let visible = false;
-
-    const tick = () => {
-      current.x += (target.x - current.x) * 0.28;
-      current.y += (target.y - current.y) * 0.28;
-      wrap.style.transform = `translate3d(${current.x - 20}px, ${current.y - 20}px, 0)`;
-      frame = requestAnimationFrame(tick);
-    };
 
     const setState = (el: Element | null) => {
       const text = el?.closest(TEXT_FIELD);
@@ -45,14 +36,15 @@ export function CustomCursor() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      target.x = e.clientX;
-      target.y = e.clientY;
       if (!visible) {
         visible = true;
-        current.x = e.clientX;
-        current.y = e.clientY;
         wrap.style.opacity = '1';
       }
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        wrap.style.transform = `translate3d(${e.clientX - 20}px, ${e.clientY - 20}px, 0)`;
+        frame = 0;
+      });
       setState(e.target as Element);
     };
     const onDown = () => { body.dataset.pressed = 'true'; };
@@ -60,7 +52,6 @@ export function CustomCursor() {
     const onLeave = () => { visible = false; wrap.style.opacity = '0'; };
 
     document.documentElement.classList.add('has-t-cursor');
-    frame = requestAnimationFrame(tick);
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('pointerdown', onDown, { passive: true });
     window.addEventListener('pointerup', onUp, { passive: true });

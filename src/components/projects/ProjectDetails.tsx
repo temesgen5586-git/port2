@@ -34,7 +34,7 @@ export function ProjectDetails({ project }: { project: Project }) {
     <div className="page-wrap space-y-4 py-6 sm:py-8">
       <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-cyan">← All projects</Link>
       <header className="surface overflow-hidden">
-        <Image src={project.image} alt={project.imageAlt} priority sizes="(min-width:1280px) 960px, 100vw" className="max-h-[18rem] w-full object-contain object-top" />
+        <Image src={project.image} alt={project.imageAlt} priority sizes="(min-width:768px) 500px, 100vw" className="mx-auto max-h-[18rem] w-full max-w-[500px] object-contain object-top" />
         <div className="space-y-3 p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{project.category} · {project.tagline}</p>
           <h1 className="text-2xl font-bold tracking-tight text-fg sm:text-4xl">{project.title}</h1>
@@ -42,14 +42,23 @@ export function ProjectDetails({ project }: { project: Project }) {
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={project.githubUrl} external><Icon name="github" size={16} /> View on GitHub</ButtonLink>
             {project.liveUrl && <ButtonLink href={project.liveUrl} external variant="ghost"><Icon name="external" size={16} /> Live demo</ButtonLink>}
+            {project.demoUrl && <ButtonLink href={project.demoUrl} external variant="ghost"><Icon name="external" size={16} /> Demo URL</ButtonLink>}
           </div>
-          {!project.liveUrl && <p className="text-xs text-muted">No live deployment is published for this project yet.</p>}
+          {!project.liveUrl && <p className="text-xs text-muted">No live demo is published for this project yet.</p>}
+          {!project.demoUrl && <p className="text-xs text-muted">No separate demo URL is published for this project yet.</p>}
         </div>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Block title="Overview"><p className="leading-relaxed text-muted">{project.description}</p></Block>
+        <Block title="About this project"><p className="leading-relaxed text-muted">{project.description}</p></Block>
         <Block title="Problem statement"><p className="leading-relaxed text-muted">{project.problem}</p></Block>
+        <Block title="How it was built"><p className="leading-relaxed text-muted">{project.builtWith}</p></Block>
+        <Block title="Frameworks, languages and tools">
+          <p className="text-sm text-muted"><span className="font-semibold text-fg">Frameworks:</span> {project.frameworks.join(', ')}</p>
+          <p className="text-sm text-muted"><span className="font-semibold text-fg">Languages:</span> {project.languages.join(', ')}</p>
+          <p className="mt-1 text-sm text-muted"><span className="font-semibold text-fg">Tools:</span> {project.tools.join(', ')}</p>
+        </Block>
+        <Block title="Result"><p className="leading-relaxed text-muted">{project.result}</p></Block>
         <Block title="Objectives"><List items={project.objectives} /></Block>
         <Block title="Main features"><List items={project.features} marker="bg-cyan" /></Block>
         <Block title="Technologies">

@@ -39,13 +39,13 @@ test.describe('desktop navigation', () => {
   test('top navigation links navigate, mark the active page, and back/forward work', async ({ page }) => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const [label, url] of [['About', '/about'], ['Contact', '/contact'], ['Experience', '/experience'], ['Projects', '/projects'], ['Skills', '/skills'], ['Home', '/']] as const) {
+    for (const [label, url] of [['About', '/about'], ['Contact', '/contact'], ['Experience', '/experience'], ['Projects', '/projects'], ['Skills', '/skills'], ['Education', '/education'], ['Home', '/']] as const) {
       await nav.getByRole('link', { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`${url === '/' ? '/$' : url + '$'}`));
       await expect(nav.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
     }
     await page.goBack();
-    await expect(page).toHaveURL(/\/skills$/);
+    await expect(page).toHaveURL(/\/education$/);
     await page.goForward();
     await expect(page).toHaveURL(/\/$/);
   });
@@ -80,6 +80,15 @@ test.describe('desktop navigation', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(bg).toBe('rgb(244, 247, 255)');
+  });
+
+  test('site search finds skills and links to the matching page', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Search the portfolio' }).click();
+    const search = page.getByRole('textbox', { name: 'Search pages, projects, and skills' });
+    await search.fill('PostgreSQL');
+    await page.getByRole('dialog').getByRole('link', { name: /PostgreSQL.*Database/i }).click();
+    await expect(page).toHaveURL(/\/education$/);
   });
 
   test('custom T cursor activates on desktop and follows the mouse without blocking clicks', async ({ page }) => {
@@ -128,14 +137,29 @@ test.describe('skills page', () => {
 });
 
 test.describe('projects', () => {
+  test('image preview shows project details and opens the next project in the dialog', async ({ page }) => {
+    await page.goto('/projects');
+    await page.getByRole('button', { name: 'Preview ExamSystem' }).click();
+    let dialog = page.getByRole('dialog', { name: 'ExamSystem' });
+    for (const heading of ['Problem', 'How it was built', 'Frameworks, languages & tools', 'Result']) {
+      await expect(dialog.getByRole('heading', { name: heading })).toBeVisible();
+    }
+    await dialog.getByRole('button', { name: /Next project Abie Garage/ }).click();
+    dialog = page.getByRole('dialog', { name: 'Abie Garage' });
+    await expect(dialog.getByRole('heading', { name: 'Abie Garage' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Close project preview' }).click();
+    await expect(dialog).toHaveCount(0);
+  });
+
   test('filter by category and open a detail page with all sections', async ({ page }) => {
     await page.goto('/projects');
     await expect(page.locator('main article')).toHaveCount(4);
     await page.getByRole('group', { name: 'Project category' }).getByRole('button', { name: /^Management System/ }).click();
     await expect(page.locator('main article')).toHaveCount(2);
-    await page.getByRole('link', { name: /View details of Abie Garage/ }).click();
+    await page.getByRole('button', { name: 'Preview Abie Garage' }).click();
+    await page.getByRole('link', { name: 'Project URL' }).click();
     await expect(page).toHaveURL(/\/projects\/abie-garage$/);
-    for (const h of ['Overview', 'Problem statement', 'Objectives', 'Main features', 'Technologies', 'Architecture overview', 'Screenshot', 'Planned improvements', 'Related projects']) await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
+    for (const h of ['About this project', 'Problem statement', 'How it was built', 'Frameworks, languages and tools', 'Result', 'Objectives', 'Main features', 'Technologies', 'Architecture overview', 'Screenshot', 'Planned improvements', 'Related projects']) await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'View on GitHub' })).toHaveAttribute('href', 'https://github.com/temesgen5586-git/abiegarage');
     await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
   });

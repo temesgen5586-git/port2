@@ -15,6 +15,11 @@ export const projects: readonly Project[] = [
     description: 'Secure online exams with instant results and progress tracking for students.',
     category: 'Web App',
     problem: 'Students need a simple, secure way to take exams online and see how they are progressing.',
+    builtWith: 'A React interface communicates with a Node.js and Express REST API.',
+    frameworks: ['React'],
+    languages: ['JavaScript'],
+    tools: ['Node.js', 'Express', 'REST API'],
+    result: 'Students can take online exams, receive scores, and review their results and progress.',
     objectives: ['Let students register and sign in securely', 'Score exams instantly', 'Show result history and progress'],
     features: [
       'Student registration and secure login',
@@ -30,6 +35,7 @@ export const projects: readonly Project[] = [
     image: examSystemImage,
     imageAlt: 'ExamSystem online examination platform interface',
     githubUrl: 'https://github.com/temesgen5586-git/exam_system',
+    demoUrl: null,
     liveUrl: null,
   },
   {
@@ -39,6 +45,11 @@ export const projects: readonly Project[] = [
     description: 'Garage website for browsing services, booking repairs and managing customers.',
     category: 'Management System',
     problem: 'A garage needs an online presence where customers can see services and book repairs without calling.',
+    builtWith: 'A React interface communicates with a Node.js and Express REST API.',
+    frameworks: ['React'],
+    languages: ['JavaScript'],
+    tools: ['Node.js', 'Express', 'REST API'],
+    result: 'Visitors can explore garage services and use the website to book repairs.',
     objectives: ['Present the garage services clearly', 'Allow online booking', 'Keep customer accounts'],
     features: [
       'Online service booking',
@@ -54,6 +65,7 @@ export const projects: readonly Project[] = [
     image: abieGarageImage,
     imageAlt: 'Abie Garage System website home page',
     githubUrl: 'https://github.com/temesgen5586-git/abiegarage',
+    demoUrl: null,
     liveUrl: null,
   },
   {
@@ -63,6 +75,11 @@ export const projects: readonly Project[] = [
     description: 'Food ordering app with menu search, cart, favourites and order tracking.',
     category: 'Web App',
     problem: 'Restaurant customers want to browse a menu, order and follow their order in one place.',
+    builtWith: 'A React interface communicates with a Node.js and Express REST API.',
+    frameworks: ['React'],
+    languages: ['JavaScript'],
+    tools: ['Node.js', 'Express', 'REST API'],
+    result: 'Customers can browse dishes, manage a cart and favourites, and follow orders.',
     objectives: ['Make the menu easy to search and filter', 'Provide a smooth cart and checkout flow', 'Let customers track orders'],
     features: [
       'Category filters and live dish search',
@@ -78,6 +95,7 @@ export const projects: readonly Project[] = [
     image: restoDelightImage,
     imageAlt: 'RestoDelight food ordering app menu screen',
     githubUrl: 'https://github.com/temesgen5586-git/Restaurant-Management-System',
+    demoUrl: null,
     liveUrl: null,
   },
   {
@@ -87,6 +105,11 @@ export const projects: readonly Project[] = [
     description: 'Manage fleets, drivers and shipments with live tracking and reports.',
     category: 'Management System',
     problem: 'Transport operators need one place to manage vehicles, drivers and shipments.',
+    builtWith: 'A React interface communicates with a Node.js and Express REST API.',
+    frameworks: ['React'],
+    languages: ['JavaScript'],
+    tools: ['Node.js', 'Express', 'REST API'],
+    result: 'Operators can organize fleet, driver, and shipment information and view reports.',
     objectives: ['Track fleet status', 'Schedule and assign shipments', 'Report on operations'],
     features: [
       'Fleet management for vehicles and their status',
@@ -102,6 +125,7 @@ export const projects: readonly Project[] = [
     image: transportImage,
     imageAlt: 'Transport Management System dashboard',
     githubUrl: 'https://github.com/temesgen5586-git/transport-management',
+    demoUrl: null,
     liveUrl: null,
   },
 ];
